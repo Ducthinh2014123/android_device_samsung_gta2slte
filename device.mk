@@ -283,6 +283,7 @@ PRODUCT_PACKAGES += \
 
 # RIL
 PRODUCT_PACKAGES += \
+    libutils-v33 \
     libxml2 \
     libprotobuf-cpp-full \
     libqti_vndfwk_detect
