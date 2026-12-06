@@ -1065,6 +1065,7 @@
     </path>
 
     <path name="speaker">
+        <ctl name="MI2S_RX Channels" value="Two" />
     </path>
 
     <path name="headset">

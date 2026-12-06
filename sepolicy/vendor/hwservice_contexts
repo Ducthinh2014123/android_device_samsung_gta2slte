@@ -7,7 +7,11 @@ vendor.samsung.hardware.gnss::ISecGnss                                          
 vendor.samsung.hardware.health::ISehHealth                                             u:object_r:hal_health_hwservice:s0
 vendor.samsung.hardware.light::ISecLight                                               u:object_r:hal_light_hwservice:s0
 vendor.samsung.hardware.miscpower::ISecMiscPower                                       u:object_r:hal_miscpower_hwservice:s0
+vendor.samsung.hardware.radio::IRadio                                                  u:object_r:hal_telephony_hwservice:s0
 vendor.samsung.hardware.radio::ISehRadio                                               u:object_r:hal_telephony_hwservice:s0
 vendor.samsung.hardware.radio.bridge::ISehBridge                                       u:object_r:hal_telephony_hwservice:s0
+vendor.samsung.hardware.radio.channel::ISecChannel                                     u:object_r:hal_telephony_hwservice:s0
 vendor.samsung.hardware.radio.channel::ISehChannel                                     u:object_r:hal_telephony_hwservice:s0
+vendor.samsung.hardware.radio.secbridge::ISecBridge                                    u:object_r:hal_telephony_hwservice:s0
+vendor.samsung.hardware.radio.sechook::IOemHook                                        u:object_r:hal_telephony_hwservice:s0
 vendor.samsung.hardware.thermal::ISehThermal                                           u:object_r:hal_thermal_hwservice:s0

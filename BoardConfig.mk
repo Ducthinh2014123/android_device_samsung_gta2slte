@@ -17,6 +17,8 @@
 TARGET_OTA_ASSERT_DEVICE := gta2slte
 DEVICE_PATH := device/samsung/gta2slte
 
+$(call soong_config_set,samsungVars,target_specific_header_path,$(DEVICE_PATH)/include)
+
 BUILD_BROKEN_DUP_RULES := true
 BUILD_BROKEN_USES_BUILD_COPY_HEADERS := true
 
@@ -30,6 +32,14 @@ TARGET_BOARD_PLATFORM := msm8937
 TARGET_BOARD_PLATFORM_GPU := qcom-adreno308
 
 # Architecture
+ifeq ($(TARGET_IS_32_BIT),true)
+TARGET_ARCH := arm
+TARGET_ARCH_VARIANT := armv8-a
+TARGET_CPU_ABI := armeabi-v7a
+TARGET_CPU_ABI2 := armeabi
+TARGET_CPU_VARIANT := cortex-a53
+TARGET_USES_64_BIT_BINDER := true
+else
 TARGET_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-a
 TARGET_CPU_ABI := arm64-v8a
@@ -42,18 +52,17 @@ TARGET_2ND_ARCH_VARIANT := armv8-a
 TARGET_2ND_CPU_ABI := armeabi-v7a
 TARGET_2ND_CPU_ABI2 := armeabi
 TARGET_2ND_CPU_VARIANT := cortex-a53
+endif
 
 # Kernel
-BOARD_KERNEL_CMDLINE := console=null androidboot.hardware=qcom msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1 zswap.enabled=0
+BOARD_KERNEL_CMDLINE := console=null androidboot.hardware=qcom msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci zswap.enabled=0
 BOARD_KERNEL_BASE := 0x80000000
 BOARD_KERNEL_PAGESIZE := 2048
 BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 --ramdisk_offset 0x02000000 --tags_offset 0x01e00000
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
-TARGET_KERNEL_CONFIG := lineageos_gta2slte_defconfig
-TARGET_KERNEL_SOURCE := kernel/samsung/msm8937
-
-# ANT
-BOARD_ANT_WIRELESS_DEVICE := "vfs-prerelease"
+TARGET_FORCE_PREBUILT_KERNEL := true
+TARGET_KERNEL_VERSION := 4.19
+TARGET_PREBUILT_KERNEL := /home/Ducthinh/gta2slte-4.19-exp/out/arch/arm64/boot/Image.gz-dtb
 
 # Audio
 AUDIO_FEATURE_ENABLED_AAC_ADTS_OFFLOAD := true
@@ -113,7 +122,7 @@ TARGET_USERIMAGES_USE_EXT4 := true
 
 TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/config.fs
 
-BOARD_ROOT_EXTRA_FOLDERS := efs
+BOARD_ROOT_EXTRA_FOLDERS := efs metadata
 BOARD_ROOT_EXTRA_SYMLINKS := \
     /vendor/dsp:/dsp \
     /vendor/firmware_mnt:/firmware \
@@ -134,8 +143,10 @@ TARGET_SPECIFIC_HEADER_PATH := $(DEVICE_PATH)/include
 BOARD_USES_ADRENO := true
 
 TARGET_USES_ION := true
+$(call soong_config_set_bool,libion,legacy_impl,true)
 TARGET_USES_C2D_COMPOSITION := true
 TARGET_USES_GRALLOC1 := true
+$(call soong_config_set_bool,libui,legacy_gralloc,true)
 TARGET_USES_HWC2 := true
 
 OVERRIDE_RS_DRIVER := libRSDriver_adreno.so
@@ -143,6 +154,7 @@ OVERRIDE_RS_DRIVER := libRSDriver_adreno.so
 # HIDL
 DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/manifest.xml
 DEVICE_MATRIX_FILE := $(DEVICE_PATH)/compatibility_matrix.xml
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := $(DEVICE_PATH)/framework_compatibility_matrix.xml
 
 # Lights
 TARGET_PROVIDES_LIBLIGHT := true
@@ -162,17 +174,21 @@ TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
 # Qualcomm support
 BOARD_USES_QCOM_HARDWARE := true
+TARGET_ENFORCES_QSSI := true
 # RIL
 BOARD_PROVIDES_LIBRIL := true
 BUILD_BROKEN_MISSING_REQUIRED_MODULES := true
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 ENABLE_VENDOR_RIL_SERVICE := true
 
 # Recovery
+AB_OTA_UPDATER := false
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery/recovery.fstab
 BOARD_HAS_DOWNLOAD_MODE := true
 
 # SELinux
 include device/qcom/sepolicy-legacy-um/SEPolicy.mk
+include device/lineage/sepolicy/libion/sepolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 
 # Time services
@@ -189,7 +205,9 @@ PRODUCT_VENDOR_MOVE_ENABLED := true
 WIFI_DRIVER_FW_PATH_AP := "ap"
 WIFI_DRIVER_FW_PATH_STA := "sta"
 WIFI_AVOID_IFACE_RESET_MAC_CHANGE := true
+WIFI_HIDL_FEATURE_DUAL_INTERFACE := true
 WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 -include vendor/samsung/gta2slte/BoardConfigVendor.mk
+BOARD_USES_METADATA_PARTITION := true
