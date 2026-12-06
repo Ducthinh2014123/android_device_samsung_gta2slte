@@ -1,3 +1,4 @@
 
 # Access observed on gta2slte under SELinux auditing.
 allow hal_wifi_default vendor_convergence_data_file:dir search;
+allow hal_wifi_default proc_net:file w_file_perms;

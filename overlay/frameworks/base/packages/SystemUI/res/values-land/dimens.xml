@@ -1,0 +1,4 @@
+<resources>
+    <!-- Use a display-wide buffer with the legacy graphics stack. -->
+    <dimen name="volume_dialog_window_width">1280px</dimen>
+</resources>

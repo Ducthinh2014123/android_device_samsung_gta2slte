@@ -22,6 +22,12 @@
 
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
+    <!-- The legacy Adreno EGL driver crashes in ColorFade during a display power transition. -->
+    <bool name="config_displayColorFadeDisabled">true</bool>
+
+    <!-- Legacy gralloc buffers can fault during snapshot readback and upload. -->
+    <bool name="config_disableTaskSnapshots">true</bool>
+
     <!-- If true, the screen can be rotated via the accelerometer in all 4
          rotations as the default behavior. -->
      <bool name="config_allowAllRotations">false</bool>

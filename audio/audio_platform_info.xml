@@ -29,7 +29,7 @@
         <device name="SND_DEVICE_OUT_SPEAKER" bit_width="24"/>
     </bit_width_configs>
     <backend_names>
-        <device name="SND_DEVICE_OUT_HANDSET" interface=""/>
+        <device name="SND_DEVICE_OUT_HANDSET" interface="PRI_MI2S_RX"/>
         <device name="SND_DEVICE_OUT_VOICE_CALL_HANDSET" interface=""/>
         <device name="SND_DEVICE_OUT_VOICE_CALL_HANDSET_EX" interface=""/>
         <device name="SND_DEVICE_OUT_VOICE_CALL_HANDSET_HAC" interface=""/>
@@ -76,7 +76,7 @@
         <device name="SND_DEVICE_OUT_AP_TTY_HANDSET" interface=""/>
         <device name="SND_DEVICE_OUT_AP_TTY_HANDSET_EX" interface=""/>
 
-        <device name="SND_DEVICE_OUT_SPEAKER" interface=""/>
+        <device name="SND_DEVICE_OUT_SPEAKER" backend="speaker" interface="QUAT_MI2S_RX"/>
         <device name="SND_DEVICE_OUT_VOICE_CALL_SPEAKER" interface=""/>
         <device name="SND_DEVICE_OUT_VOICE_CALL_SPEAKER_EX" interface=""/>
         <device name="SND_DEVICE_OUT_VOICE_CALL_SPEAKER_MUSIC" interface=""/>

@@ -8,7 +8,7 @@ LOCAL_VENDOR_MODULE := true
 LOCAL_MULTILIB := 64
 LOCAL_MODULE_TAGS := optional
 
-QCOM_BT_SMD_PATH := hardware/qcom/bt/msm8909/libbt-vendor
+QCOM_BT_SMD_PATH := hardware/qcom/bt/libbt-vendor
 
 LOCAL_SRC_FILES := \
     ../../../../$(QCOM_BT_SMD_PATH)/src/bt_vendor_qcom.c \
@@ -21,7 +21,8 @@ LOCAL_SRC_FILES := \
 
 LOCAL_C_INCLUDES := \
     $(QCOM_BT_SMD_PATH)/include \
-    system/bt/hci/include \
+    packages/modules/Bluetooth/system/hci/include \
+    system/core/libutils/include \
     $(TARGET_OUT_HEADERS)/bt/hci_qcomm_init
 
 LOCAL_SHARED_LIBRARIES := \
@@ -30,7 +31,9 @@ LOCAL_SHARED_LIBRARIES := \
     libbtnv
 
 LOCAL_CFLAGS += \
-     \
+    -DTIOCPMGET=0x544D \
+    -DTIOCPMPUT=0x544E \
+    -DTIOCPMACT=0x544F \
     -Wno-error
 
 LOCAL_CXX_STL := none

@@ -1,4 +1,4 @@
-# Device tree for Samsung Galaxy Tab A 8.0" (2017)
+# Device tree for Samsung Galaxy Tab A 8.0" (2017) (Wi-Fi only)
 
 Feature | Specs
 -------:|:---------
@@ -15,6 +15,6 @@ Front Camera | 5.0 MP
 Rear Camera | 8.0 MP
 Release Date | September 2017
 
-## Alpha 2 source
+## Device Picture
 
-See [the Alpha 2 build inputs](patches/alpha2/README.md) for companion patches and base revisions.
+![Galaxy Tab A 8.0" (2017)](https://images.samsung.com/is/image/samsung/ca-galaxy-tab-a-t380-sm-t380nzkexac-frontblack-thumb-108557227?$480_480_PNG$)

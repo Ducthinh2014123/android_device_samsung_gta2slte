@@ -45,21 +45,21 @@ ro.dalvik.vm.native.bridge=0
 ro.sf.lcd_density=213
 vendor.display.disable_ext_anim=1
 vendor.display.disable_skip_validate=1
-vendor.display.enable_default_color_mode=1
+vendor.display.enable_default_color_mode=0
 
 # FRP
-ro.frp.pst=/dev/block/persistent
+ro.frp.pst=/dev/block/bootdevice/by-name/persistent
 
 # GPS
 persist.backup.ntpServer=0.pool.ntp.org
 
 # Graphics
-debug.egl.hw=0
-debug.gralloc.enable_fb_ubwc=1
+debug.gralloc.enable_fb_ubwc=0
 debug.sf.enable_hwc_vds=1
-debug.sf.hw=0
 debug.sf.latch_unsignaled=1
-sdm.debug.disable_skip_validate=1
+persist.graphics.vulkan.disable=true
+ro.hardware.egl=adreno
+ro.hwui.use_vulkan=false
 sys.disable_ext_animation=1
 
 # Perf
@@ -83,3 +83,6 @@ vendor.sec.rild.libpath=/vendor/lib/libsec-ril.so
 
 # Shutdown
 sys.vendor.shutdown.waittime=500
+
+# Gralloc
+vendor.gralloc.disable_ahardware_buffer=1
