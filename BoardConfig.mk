@@ -14,8 +14,8 @@
 # limitations under the License.
 #
 
-TARGET_OTA_ASSERT_DEVICE := gta2swifi
-DEVICE_PATH := device/samsung/gta2swifi
+TARGET_OTA_ASSERT_DEVICE := gta2slte
+DEVICE_PATH := device/samsung/gta2slte
 
 BUILD_BROKEN_DUP_RULES := true
 BUILD_BROKEN_USES_BUILD_COPY_HEADERS := true
@@ -49,7 +49,7 @@ BOARD_KERNEL_BASE := 0x80000000
 BOARD_KERNEL_PAGESIZE := 2048
 BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 --ramdisk_offset 0x02000000 --tags_offset 0x01e00000
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
-TARGET_KERNEL_CONFIG := lineageos_gta2swifi_defconfig
+TARGET_KERNEL_CONFIG := lineageos_gta2slte_defconfig
 TARGET_KERNEL_SOURCE := kernel/samsung/msm8937
 
 # ANT
@@ -188,4 +188,4 @@ WIFI_AVOID_IFACE_RESET_MAC_CHANGE := true
 WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 WPA_SUPPLICANT_VERSION := VER_0_8_X
 
--include vendor/samsung/gta2swifi/BoardConfigVendor.mk
+-include vendor/samsung/gta2slte/BoardConfigVendor.mk

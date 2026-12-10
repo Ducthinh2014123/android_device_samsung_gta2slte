@@ -20,7 +20,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/languages_full.mk)
 
 $(call inherit-product, frameworks/native/build/tablet-10in-xhdpi-2048-dalvik-heap.mk)
 
-LOCAL_PATH := device/samsung/gta2swifi
+LOCAL_PATH := device/samsung/gta2slte
 
 PRODUCT_CHARACTERISTICS := tablet
 
@@ -364,4 +364,4 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf
 
 # Get non-open-source specific aspects
-$(call inherit-product, vendor/samsung/gta2swifi/gta2swifi-vendor.mk)
+$(call inherit-product, vendor/samsung/gta2slte/gta2slte-vendor.mk)
