@@ -326,7 +326,7 @@ PRODUCT_VENDOR_MOVE_ENABLED := false
 
 # USB
 PRODUCT_PACKAGES += \
-    android.hardware.usb@1.0-service.basic
+    android.hardware.usb-service.basic
 
 # Vendor libstdc++
 PRODUCT_PACKAGES += \
