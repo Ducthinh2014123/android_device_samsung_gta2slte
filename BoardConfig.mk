@@ -17,6 +17,8 @@
 TARGET_OTA_ASSERT_DEVICE := gta2slte
 DEVICE_PATH := device/samsung/gta2slte
 
+$(call soong_config_set,samsungVars,target_specific_header_path,$(DEVICE_PATH)/include)
+
 BUILD_BROKEN_DUP_RULES := true
 BUILD_BROKEN_USES_BUILD_COPY_HEADERS := true
 
@@ -135,8 +137,10 @@ TARGET_SPECIFIC_HEADER_PATH := $(DEVICE_PATH)/include
 BOARD_USES_ADRENO := true
 
 TARGET_USES_ION := true
+$(call soong_config_set_bool,libion,legacy_impl,true)
 TARGET_USES_C2D_COMPOSITION := true
 TARGET_USES_GRALLOC1 := true
+$(call soong_config_set_bool,libui,legacy_gralloc,true)
 TARGET_USES_HWC2 := true
 
 OVERRIDE_RS_DRIVER := libRSDriver_adreno.so
@@ -174,6 +178,7 @@ BOARD_HAS_DOWNLOAD_MODE := true
 
 # SELinux
 include device/qcom/sepolicy-legacy-um/SEPolicy.mk
+include device/lineage/sepolicy/libion/sepolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 
 # Time services
