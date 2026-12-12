@@ -45,7 +45,7 @@ ro.dalvik.vm.native.bridge=0
 ro.sf.lcd_density=213
 vendor.display.disable_ext_anim=1
 vendor.display.disable_skip_validate=1
-vendor.display.enable_default_color_mode=1
+vendor.display.enable_default_color_mode=0
 
 # FRP
 ro.frp.pst=/dev/block/bootdevice/by-name/persistent
@@ -54,13 +54,15 @@ ro.frp.pst=/dev/block/bootdevice/by-name/persistent
 persist.backup.ntpServer=0.pool.ntp.org
 
 # Graphics
-debug.egl.hw=0
-debug.gralloc.enable_fb_ubwc=1
+debug.gralloc.enable_fb_ubwc=0
 debug.sf.enable_hwc_vds=1
-debug.sf.hw=0
 debug.sf.latch_unsignaled=1
-sdm.debug.disable_skip_validate=1
+ro.hardware.egl=adreno
+ro.hardware.vulkan=adreno
 sys.disable_ext_animation=1
+
+# Media
+debug.stagefright.omx_default_rank=1000
 
 # Perf
 ro.vendor.extension_library=libqti-perfd-client.so
