@@ -93,8 +93,8 @@ lib64/libaptX_encoder.so:system_ext/lib64/libaptX_encoder.so|df1c89d7af1bb35808d
 # Camera
 lib/hw/camera.msm8937.so:vendor/lib/hw/camera.msm8937.so
 lib/libmm-qcamera.so:vendor/lib/libmm-qcamera.so
-lib/libmmjpeg_interface.so
-lib/libqomx_core.so
+lib/libmmjpeg_interface.so:vendor/lib/libmmjpeg_interface.so
+lib/libqomx_core.so:vendor/lib/libqomx_core.so
 lib/libsecimaging.camera.samsung.so
 lib/libsecjpeginterface.camera.samsung.so
 lib/libsecjpegquram.so
