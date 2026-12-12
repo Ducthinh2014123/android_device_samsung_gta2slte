@@ -253,7 +253,8 @@ on boot
     chown system system /sys/class/camera/rear/rear_mtf_exif
     chown system system /sys/class/camera/rear/rear_moduleid
     chown system system /sys/class/camera/rear/rear2_moduleid
-    chown system system /sys/class/camera/flash/rear_flash
+    chown cameraserver system /sys/class/camera/flash/rear_flash
+    chmod 0664 /sys/class/camera/flash/rear_flash
     chown system system /sys/class/camera/front/front_camfw
     chown system system /sys/class/camera/front/front_camtype
     chown system system /sys/class/camera/front/front_camfw_full
@@ -277,6 +278,7 @@ on boot
 
     chown system system /sys/class/backlight/panel0-backlight/brightness
     chown system system /sys/class/backlight/panel0-backlight/max_brightness
+    chown system system /sys/devices/platform/soc/1a00000.qcom,mdss_mdp/1a00000.qcom,mdss_mdp:qcom,mdss_fb_primary/leds/lcd-backlight/brightness
 
     # Allow access to sensors device attributes
     chown system system /sys/class/sensors/MPU6050-accel/enable
@@ -287,6 +289,12 @@ on boot
     chown system system /sys/class/sensors/apds9930-light/poll_delay
     chown system system /sys/class/sensors/apds9930-proximity/enable
     chown system system /sys/class/sensors/apds9930-proximity/poll_delay
+    chown system radio /sys/class/sensors/sensor_dev/flush
+    chmod 0660 /sys/class/sensors/sensor_dev/flush
+    chown system input /sys/class/sensor_event/symlink/accelerometer_sensor/enable
+    chown system input /sys/class/sensor_event/symlink/accelerometer_sensor/poll_delay
+    chmod 0660 /sys/class/sensor_event/symlink/accelerometer_sensor/enable
+    chmod 0660 /sys/class/sensor_event/symlink/accelerometer_sensor/poll_delay
 
     # Fingerprint sensor
     chmod 0660 /dev/esfp0
@@ -852,10 +860,12 @@ service vendor.qdmastatsd /system/vendor/bin/qdmastatsd
     user system
     group readproc system net_bw_stats radio vendor_rfs_shared
 
+# The legacy launcher may fail on ARM64 vendor builds. GNSS has its own HAL.
 service loc_launcher /system/vendor/bin/loc_launcher
     class late_start
     user gps
     group gps
+    oneshot
 
 on property:crypto.driver.load=1
      insmod /system/lib/modules/qce.ko
@@ -900,6 +910,7 @@ service qcom-post-boot /vendor/bin/init.qcom.post_boot.sh
 #    seclabel u:r:qti-testscripts:s0
 
 on property:sys.boot_completed=1
+    swapon_all /vendor/etc/fstab.qcom
     start qcom-post-boot
 #     do not run the script for treble-based model
 #    start qti-testscripts
@@ -1147,3 +1158,13 @@ on property:ro.multisim.simslotcount=1
 
 on property:ro.multisim.simslotcount=2
     setprop persist.radio.multisim.config dsds
+
+# Samsung discrete k2hh accelerometer HAL requires 'input' group for /dev/input/event*
+service vendor.sensors-hal-1-0 /vendor/bin/hw/android.hardware.sensors@1.0-service
+    override
+    interface android.hardware.sensors@1.0::ISensors default
+    class hal
+    user system
+    group system input wakelock uhid context_hub
+    capabilities BLOCK_SUSPEND
+    rlimit rtprio 10 10
