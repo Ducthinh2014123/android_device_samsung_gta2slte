@@ -113,7 +113,8 @@ TARGET_USERIMAGES_USE_EXT4 := true
 
 TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/config.fs
 
-BOARD_ROOT_EXTRA_FOLDERS := efs
+BOARD_USES_METADATA_PARTITION := true
+BOARD_ROOT_EXTRA_FOLDERS := efs metadata
 BOARD_ROOT_EXTRA_SYMLINKS := \
     /vendor/dsp:/dsp \
     /vendor/firmware_mnt:/firmware \
