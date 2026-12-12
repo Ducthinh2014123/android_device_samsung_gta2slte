@@ -1,1 +1,6 @@
 r_dir_file(hal_light_default, sysfs_lcd_writable);
+allow hal_light_default sysfs_graphics:dir search;
+allow hal_light_default sysfs_gta2slte_backlight:dir search;
+allow hal_light_default sysfs_gta2slte_backlight:file rw_file_perms;
+allow vendor_init sysfs_gta2slte_backlight:dir search;
+allow vendor_init sysfs_gta2slte_backlight:file setattr;
