@@ -26,6 +26,7 @@ genfscon sysfs /devices/battery/power_supply u:object_r:sysfs_battery_supply:s0
 genfscon sysfs /devices/virtual/camera u:object_r:sysfs_camera_writable:s0
 genfscon sysfs /devices/virtual/input u:object_r:sysfs_input:s0
 genfscon sysfs /devices/virtual/lcd/panel u:object_r:sysfs_lcd_writable:s0
+genfscon sysfs /devices/platform/soc/1a00000.qcom,mdss_mdp/1a00000.qcom,mdss_mdp:qcom,mdss_fb_primary/leds/lcd-backlight u:object_r:sysfs_gta2slte_backlight:s0
 genfscon sysfs /devices/virtual/sec/sec_key u:object_r:sysfs_sec_key:s0
 genfscon sysfs /devices/virtual/sensors/ssc_core/ssc_hw_rev u:object_r:sysfs_sensors:s0
 genfscon sysfs /module/qpnp_power_on u:object_r:sysfs_power:s0
@@ -59,3 +60,14 @@ genfscon sysfs /devices/soc/1de0000.qcom,venus/subsys0/restart_level	u:object_r:
 genfscon sysfs /devices/soc/c200000.qcom,lpass/subsys1/restart_level	u:object_r:sysfs_ssr_toggle:s0
 genfscon sysfs /devices/soc/a21b000.qcom,pronto/subsys2/restart_level	u:object_r:sysfs_ssr_toggle:s0
 genfscon sysfs /devices/soc/4080000.qcom,mss/subsys3/restart_level	    u:object_r:sysfs_ssr_toggle:s0
+
+# Samsung discrete accelerometer and grip sensor nodes.
+genfscon sysfs /devices/virtual/sensors u:object_r:sysfs_sensors:s0
+genfscon sysfs /devices/virtual/sensor_event u:object_r:sysfs_sensors:s0
+genfscon sysfs /class/sensors u:object_r:sysfs_sensors:s0
+genfscon sysfs /class/sensor_event u:object_r:sysfs_sensors:s0
+
+# 4.19 sysfs battery / charger / fuelgauge nodes
+genfscon sysfs /devices/platform/battery/power_supply u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/i2c@12/i2c-12/12-0049/sm5703-charger/power_supply u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/i2c@11/i2c-11/11-0071/power_supply u:object_r:sysfs_batteryinfo:s0
