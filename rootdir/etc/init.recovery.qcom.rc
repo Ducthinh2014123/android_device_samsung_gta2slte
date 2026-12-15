@@ -28,3 +28,12 @@
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
+
+# Samsung's aboot boots recovery whenever the boot-mode word at offset 0 of the
+# param partition is 02, which any "reboot recovery" sets. Stock firmware clears it
+# again, this build doesn't, so every later boot (even a cold one) lands back in
+# recovery. Reset it to 01 (normal) once recovery is up.
+# Runs in the recovery domain, which may write the param partition. No backslash
+# escapes: init passes them through to the shell unchanged.
+on boot
+    exec_background u:r:recovery:s0 -- /system/bin/sh -c "echo 01 | /system/bin/xxd -r -p | /system/bin/dd of=/dev/block/bootdevice/by-name/param bs=1 count=1"
