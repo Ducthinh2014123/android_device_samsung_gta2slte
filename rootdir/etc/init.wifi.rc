@@ -50,8 +50,4 @@ service mfgloader /system/vendor/bin/hw/mfgloader
     disabled
     oneshot
 
-service macloader /system/vendor/bin/macloader
-    class main
-    oneshot
-
 # end of WiFi MFG (TestMode)
