@@ -68,6 +68,7 @@ function blob_fixup() {
             ;;
         vendor/lib/libsec-ril.so)
             grep -q "libcutils_shim.so" "${2}" || "${PATCHELF}" --add-needed "libcutils_shim.so" "${2}"
+            python3 "${MY_DIR}/patch-libsec-ril.py" "${2}"
             ;;
         vendor/bin/pm-service)
             grep -q libutils-v33.so "${2}" || "${PATCHELF}" --add-needed "libutils-v33.so" "${2}"
